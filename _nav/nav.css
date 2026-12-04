@@ -48,7 +48,6 @@ html.unav-on body { margin-left: 232px; }
 .unav-link:focus-visible { outline: 2px solid var(--unav-muted); outline-offset: -2px; }
 .unav-link[aria-current="page"] {
   background: var(--unav-current-bg); color: var(--unav-current-fg); font-weight: 600;
-  box-shadow: inset 2px 0 0 var(--unav-current-fg);
 }
 
 .unav-toggle { display: none; }
