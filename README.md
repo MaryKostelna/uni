@@ -20,4 +20,5 @@
 | Навігатор: дерево сторінок | [`_nav/tree.js`](_nav/tree.js) (меню будують [`_nav/nav.js`](_nav/nav.js) і [`_nav/nav.css`](_nav/nav.css)) |
 | Дослідження | [`research/`](research/) |
 | 03 · Конкуренти для аналізу (ХАРД / СОФТ / АСПІРАЦІЙНІ) | [`research/notes/03-competitors.md`](research/notes/03-competitors.md) |
-| Скріни для дослідження | [`research/screens/`](research/screens/) (поки порожня) |
+| 04 · Матриця конкурентів (5 компаній × 5 осей, патерни, питання до PM) | [`research/notes/04-matrix.md`](research/notes/04-matrix.md) |
+| Скріни для дослідження | [`research/screens/`](research/screens/) (`04-*` — скріни конкурентів до матриці) |
