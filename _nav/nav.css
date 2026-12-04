@@ -1,0 +1,65 @@
+/* Навігатор репо — нейтральний робочий інструмент, не частина продукту. Усі класи з префіксом unav-. */
+.unav, .unav-toggle {
+  --unav-w: 232px;
+  --unav-bg: #f6f6f6;
+  --unav-fg: #2b2b2b;
+  --unav-muted: #767676;
+  --unav-line: #e2e2e2;
+  --unav-hover: #ebebeb;
+  --unav-current-bg: #e0e0e0;
+  --unav-current-fg: #000;
+  font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  .unav, .unav-toggle {
+    --unav-bg: #1c1c1c;
+    --unav-fg: #d6d6d6;
+    --unav-muted: #8a8a8a;
+    --unav-line: #2e2e2e;
+    --unav-hover: #262626;
+    --unav-current-bg: #333;
+    --unav-current-fg: #fff;
+  }
+}
+
+html.unav-on body { margin-left: 232px; }
+
+.unav {
+  position: fixed; inset: 0 auto 0 0; z-index: 2147483000;
+  width: var(--unav-w); box-sizing: border-box;
+  overflow-y: auto; padding: 12px 8px 24px;
+  background: var(--unav-bg); color: var(--unav-fg);
+  border-right: 1px solid var(--unav-line);
+}
+.unav-head { padding: 4px 8px 10px; margin-bottom: 6px; border-bottom: 1px solid var(--unav-line); }
+.unav-home { color: var(--unav-fg); font-weight: 600; text-decoration: none; }
+.unav-list { list-style: none; margin: 0; padding: 0; }
+.unav-branch { margin-top: 10px; }
+.unav-branch-title {
+  padding: 4px 8px; color: var(--unav-muted);
+  font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+}
+.unav-link {
+  display: block; padding: 4px 8px 4px calc(8px + var(--unav-depth, 0) * 14px);
+  border-radius: 4px; color: var(--unav-fg); text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.unav-link:hover { background: var(--unav-hover); }
+.unav-link:focus-visible { outline: 2px solid var(--unav-muted); outline-offset: -2px; }
+.unav-link[aria-current="page"] {
+  background: var(--unav-current-bg); color: var(--unav-current-fg); font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--unav-current-fg);
+}
+
+.unav-toggle { display: none; }
+
+@media (max-width: 800px) {
+  html.unav-on body { margin-left: 0; }
+  .unav { transform: translateX(-100%); transition: transform .15s ease; box-shadow: none; }
+  html.unav-open .unav { transform: none; box-shadow: 0 0 24px rgba(0,0,0,.2); }
+  .unav-toggle {
+    display: block; position: fixed; left: 8px; bottom: 8px; z-index: 2147483001;
+    padding: 6px 10px; border: 1px solid var(--unav-line); border-radius: 6px;
+    background: var(--unav-bg); color: var(--unav-fg); cursor: pointer;
+  }
+}

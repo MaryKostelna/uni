@@ -1,20 +1,55 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-root="./">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>uni</title>
+  <title>Uni — репо продукту</title>
+  <link rel="stylesheet" href="./_nav/nav.css">
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           font-family: system-ui, sans-serif; background: #fafafa; color: #111; }
-    @media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } }
-    main { text-align: center; padding: 16px; }
+    :root { --fg: #1a1a1a; --muted: #666; --line: #e5e5e5; --bg: #fff; --link: #1a1a1a; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e8; --muted: #9a9a9a; --line: #2e2e2e; --bg: #121212; --link: #e8e8e8; } }
+    body { font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           color: var(--fg); background: var(--bg); margin: 0; }
+    main { max-width: 720px; padding: 40px 16px 64px; margin: 0 auto; }
+    h1 { font-size: 28px; margin: 0 0 4px; }
+    h2 { font-size: 17px; margin: 32px 0 8px; }
+    .lead { font-size: 18px; margin: 12px 0 0; }
+    .muted { color: var(--muted); font-size: 14px; }
+    ul { padding-left: 20px; }
+    li { margin: 4px 0; }
+    a { color: var(--link); }
+    table { border-collapse: collapse; font-size: 14px; }
+    td { border-top: 1px solid var(--line); padding: 6px 16px 6px 0; vertical-align: top; }
   </style>
 </head>
 <body>
   <main>
-    <h1>uni</h1>
-    <p>Сайт працює. Тут скоро буде проєкт курсу.</p>
+    <h1>Uni</h1>
+    <p class="muted">Робочий репо продукту · бриф: <a href="https://github.com/MaryKostelna/uni/blob/main/CLAUDE.md">CLAUDE.md</a></p>
+
+    <p class="lead">Мобільний помічник для батьків нейровідмінних дітей (ознаки РДУГ та/або високих здібностей, AH/SD, 2E). Дає щоденні <strong>практичні вправи й готові інструменти для рутини</strong>, а не теорію. Мета: спокійніша сім'я і щасливе батьківство. Uni не медичний застосунок.</p>
+
+    <h2>Для кого</h2>
+    <p>Мами 35–45 років, часто самі нейровідмінні, з однією або кількома нейровідмінними дітьми. Теорію вони вже знають, тож шукають практику, яку можна вбудувати в рутину дитини.</p>
+
+    <h2>Продукт зараз</h2>
+    <ul>
+      <li>Навчальний план за віком (текст)</li>
+      <li>Дихальні практики для мами і для «дитина + мама»</li>
+      <li>AI-асистентка Eva (Gemini): check-in, мудтрекер, питання по контенту</li>
+      <li>Таланти за датою народження та еннеаграма із сумісністю в сім'ї (обов'язкові від CEO)</li>
+    </ul>
+    <p>Платформи: iOS + Android (Flutter), web-funnels для performance-маркетингу.</p>
+
+    <h2>Головна проблема і фокус</h2>
+    <p>Реклама обіцяє практику, а продукт дає теорію, і користувачі розчаровуються вже в перший день. Найбільше падіння — між D1 і D3.</p>
+    <table>
+      <tr><td>Активний retention</td><td>D1 44% · D3 11% · D7 7.4% · D30 3%</td></tr>
+      <tr><td>Ринки</td><td>Бразилія (основний), США (тест), Корея (кандидат)</td></tr>
+      <tr><td>Можливе УТП</td><td>Практика для дітей з високими здібностями / 2E: ця ніша в рекламі конкурентів майже вільна</td></tr>
+    </table>
   </main>
+  <script src="./_nav/tree.js"></script>
+  <script src="./_nav/nav.js"></script>
 </body>
 </html>
