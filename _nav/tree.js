@@ -7,5 +7,8 @@
  *   { branch: "Гілка", children: [ ...сторінки ] }   // гілка з'являється разом зі своєю першою сторінкою
  */
 window.NAV_TREE = [
-  { title: "Uni — старт", path: "index.html" }
+  { title: "Uni — старт", path: "index.html" },
+  { branch: "Ресерч", children: [
+    { title: "Ресерч: зведення", path: "research/research.html" }
+  ] }
 ];

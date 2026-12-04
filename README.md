@@ -19,6 +19,9 @@
 | Повний бриф, правила термінології, compliance, навігатор, імена | [`CLAUDE.md`](CLAUDE.md) |
 | Навігатор: дерево сторінок | [`_nav/tree.js`](_nav/tree.js) (меню будують [`_nav/nav.js`](_nav/nav.js) і [`_nav/nav.css`](_nav/nav.css)) |
 | Дослідження | [`research/`](research/) |
+| **Ресерч: зведені висновки** (конкуренти, бенчмарк, патерни, висновки) | [`research/research.md`](research/research.md) · [`research/research.html`](research/research.html) · [на сайті](https://marykostelna.github.io/uni/research/research.html) |
 | 03 · Конкуренти для аналізу (ХАРД / СОФТ / АСПІРАЦІЙНІ) | [`research/notes/03-competitors.md`](research/notes/03-competitors.md) |
 | 04 · Матриця конкурентів (5 компаній × 5 осей, патерни, питання до PM) | [`research/notes/04-matrix.md`](research/notes/04-matrix.md) |
-| Скріни для дослідження | [`research/screens/`](research/screens/) (`04-*` — скріни конкурентів до матриці) |
+| 05 · Бенчмарк найслабшого виміру «Практика — чи видно одразу» (8 критеріїв × 5 еталонів, механізми для MVP) | [`research/notes/05-benchmark.md`](research/notes/05-benchmark.md) |
+| 06 · П'ять UX-патернів для ключової задачі та вибір для Uni | [`research/notes/06-patterns.md`](research/notes/06-patterns.md) |
+| Скріни для дослідження | [`research/screens/`](research/screens/) (`04-*` — скріни конкурентів до матриці, `05-*` — скріни еталонів до бенчмарку) |

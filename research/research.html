@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="uk" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ресерч Uni</title>
+<link rel="stylesheet" href="../_nav/nav.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #111214;
+    --surface: #18191c;
+    --surface-2: #202227;
+    --line: #2c2f35;
+    --text: #e8e8ea;
+    --muted: #9a9ca3;
+    --accent: #8fc7a8;
+    --good: #8fc7a8;
+    --mid: #d9c27a;
+    --bad: #e08b7f;
+  }
+  /* Сторінка завжди темна, тож навігатор теж тримаємо в темних кольорах. */
+  .unav, .unav-toggle {
+    --unav-bg: #16171a; --unav-fg: #d6d6d6; --unav-muted: #8a8a8a; --unav-line: #2c2f35;
+    --unav-hover: #23252a; --unav-current-bg: #2c2f35; --unav-current-fg: #fff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 48px 24px 96px; }
+  header.top { margin-bottom: 40px; }
+  .eyebrow { color: var(--muted); font-size: 13px; letter-spacing: .04em; margin: 0 0 8px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 16px; font-weight: 700; }
+  h2 { font-size: 24px; margin: 0 0 6px; }
+  h3 { font-size: 17px; margin: 28px 0 10px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  .lead { font-size: 18px; color: var(--text); max-width: 760px; }
+  .muted { color: var(--muted); }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .toc a {
+    display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+    color: var(--text); text-decoration: none; font-size: 14px; background: var(--surface);
+  }
+  .toc a:hover { border-color: var(--muted); }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  section > .muted:first-of-type { margin-bottom: 20px; }
+
+  .table-wrap { overflow-x: auto; margin: 12px 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  thead th { background: var(--surface-2); font-weight: 600; color: var(--text); position: sticky; top: 0; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody th { font-weight: 600; background: var(--surface); white-space: nowrap; }
+  td.n { text-align: center; font-variant-numeric: tabular-nums; }
+  .s5, .s4 { color: var(--good); }
+  .s3 { color: var(--mid); }
+  .s2, .s1 { color: var(--bad); }
+  .sum { font-weight: 700; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .yes { color: var(--good); } .part { color: var(--mid); } .no { color: var(--bad); }
+
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin: 16px 0 8px; }
+  .shots figure { margin: 0; }
+  .shots a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .shots img { display: block; width: 100%; aspect-ratio: 390 / 600; object-fit: cover; object-position: top; }
+  .shots figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 16px 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .card h4 { margin: 0 0 6px; font-size: 15px; }
+  .card p, .card ul { font-size: 14px; margin: 0; }
+  .card ul { padding-left: 18px; }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+
+  ol.findings { padding-left: 22px; }
+  ol.findings li { margin-bottom: 10px; }
+  .note { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+  footer { color: var(--muted); font-size: 13px; padding-top: 24px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 600px) {
+    main { padding: 32px 16px 80px; }
+    h1 { font-size: 27px; }
+    .shots { grid-template-columns: repeat(2, 1fr); }
+    tbody th { white-space: normal; min-width: 110px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <p class="eyebrow">Uni · ресерч · 2026-12-04</p>
+    <h1>Практика, якої ніхто не показує</h1>
+    <p class="lead">Ключова задача Uni: мама щодня отримує готову вправу для себе й дитини, розуміє її за хвилину, робить за 5–15 хвилин і бачить результат. Нижче показано, як із цим справляється ринок і що з цього беремо в MVP.</p>
+    <ul class="toc">
+      <li><a href="#competitors">Конкуренти</a></li>
+      <li><a href="#benchmark">Бенчмарк</a></li>
+      <li><a href="#patterns">Патерни</a></li>
+      <li><a href="#conclusions">Висновки</a></li>
+    </ul>
+  </header>
+
+  <!-- 1. Конкуренти -->
+  <section id="competitors">
+    <h2>Конкуренти</h2>
+    <p class="muted">Кроки 03–04. Подробиці й джерела по кожній клітинці: <a href="https://github.com/MaryKostelna/uni/blob/main/research/notes/03-competitors.md">03-competitors.md</a>, <a href="https://github.com/MaryKostelna/uni/blob/main/research/notes/04-matrix.md">04-matrix.md</a>.</p>
+
+    <h3>Хто на ринку</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Група</th><th>Продукти</th></tr></thead>
+      <tbody>
+        <tr><th>ХАРД</th><td>Kidology, Joon, Savvy KID, ADHD Kiddo — той самий продукт і наш ринок</td></tr>
+        <tr><th>СОФТ</th><td>Rotina Divertida (BR), Genial Care (BR), інфопродукти на Hotmart (BR), Smart Tales, Understanding Zoe — інший продукт, та сама задача</td></tr>
+        <tr><th>АСПІРАЦІЙНІ</th><td>Duolingo, Kinedu, Tiimo, Headspace, Understood — еталони щоденної практики</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Матриця: 5 продуктів × 5 осей</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Вісь</th><th>Savvy KID</th><th>Kidology</th><th>Rotina Divertida</th><th>Understanding Zoe</th><th>Kinedu</th></tr></thead>
+      <tbody>
+        <tr><th>Перший екран</th>
+          <td>Обіцянка «practical strategies and exercises» → квіз</td>
+          <td>«Parenting ideas» → квіз</td>
+          <td>Сам інструмент: рутина дитини з зірками</td>
+          <td>«One calm home», ціна відкрито</td>
+          <td>«Exactly what to do… today» + план 3/5</td></tr>
+        <tr><th>Як проходить практика</th>
+          <td>Квіз на 30 екранів → email → пейвол</td>
+          <td>Квіз на 13 питань → email → пейвол</td>
+          <td>Рутина з картинками, часом і нагородами</td>
+          <td>Розповідь → патерн → «Strategy ready»</td>
+          <td>Щоденний план за віком з відео</td></tr>
+        <tr><th>Практику видно одразу?</th>
+          <td class="part">Лише словами</td>
+          <td class="no">Ні</td>
+          <td class="yes">Так, наочно</td>
+          <td class="part">Частково</td>
+          <td class="yes">Так</td></tr>
+        <tr><th>Чим завершується</th>
+          <td>Прогноз «30 днів» → email</td>
+          <td>«Personalized Plan» → email; у відгуках скарги на списання</td>
+          <td>Зірки → нагорода</td>
+          <td>Інсайт + PDF до візиту</td>
+          <td>3/5 → віха → звіт</td></tr>
+        <tr><th>PT-BR</th>
+          <td class="no">Немає</td>
+          <td class="no">Лише реклама</td>
+          <td class="yes">Рідна мова</td>
+          <td class="no">EN-інтерфейс</td>
+          <td class="yes">У застосунку</td></tr>
+        <tr><th>Рейтинг</th>
+          <td>4.8 ★ US</td><td>1.8 ★ US</td><td>4.5 ★ BR</td><td>3.0 ★ US</td><td>4.7 ★ BR</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cards">
+      <div class="card"><h4>Однаковий квіз</h4><p>Хто ви → вік → цілі → «аналізуємо» → «персональний план» → email → пейвол. Наша воронка побудована так само.</p></div>
+      <div class="card"><h4>Заявки замість продукту</h4><p>«97% of parents», логотипи університетів, знаменитості. Самої вправи до оплати не показує ніхто з ХАРД.</p></div>
+      <div class="card"><h4>Мікродоза як одиниця цінності</h4><p>2–5 хвилин, «3/5 зроблено», зірки. Одна коротка дія сьогодні, а не урок.</p></div>
+    </div>
+
+    <div class="shots">
+      <figure><a href="screens/04-savvykid-01-landing.png"><img loading="lazy" src="screens/04-savvykid-01-landing.png" alt="Перший екран Savvy KID"></a><figcaption>Savvy KID: обіцянка практики на першому екрані</figcaption></figure>
+      <figure><a href="screens/04-kidology-01-landing.png"><img loading="lazy" src="screens/04-kidology-01-landing.png" alt="Перший екран Kidology"></a><figcaption>Kidology: «Parenting ideas»</figcaption></figure>
+      <figure><a href="screens/04-kidology-quiz-03-claims.png"><img loading="lazy" src="screens/04-kidology-quiz-03-claims.png" alt="Квіз Kidology із заявкою 97%"></a><figcaption>Kidology: заявка «97%» у квізі</figcaption></figure>
+      <figure><a href="screens/04-kidology-quiz-07-universities.png"><img loading="lazy" src="screens/04-kidology-quiz-07-universities.png" alt="Квіз Kidology з логотипами університетів"></a><figcaption>Kidology: логотипи університетів</figcaption></figure>
+      <figure><a href="screens/04-savvykid-quiz-06b-result-30days.png"><img loading="lazy" src="screens/04-savvykid-quiz-06b-result-30days.png" alt="Прогноз на 30 днів у квізі Savvy KID"></a><figcaption>Savvy KID: прогноз «30 днів» замість вправи</figcaption></figure>
+      <figure><a href="screens/04-rotinadivertida-01-landing.png"><img loading="lazy" src="screens/04-rotinadivertida-01-landing.png" alt="Перший екран Rotina Divertida"></a><figcaption>Rotina Divertida: інструмент одразу</figcaption></figure>
+      <figure><a href="screens/04-understandingzoe-02-how-it-works.png"><img loading="lazy" src="screens/04-understandingzoe-02-how-it-works.png" alt="Як працює Understanding Zoe"></a><figcaption>Understanding Zoe: розповідь → стратегія</figcaption></figure>
+      <figure><a href="screens/04-kinedu-01-landing.png"><img loading="lazy" src="screens/04-kinedu-01-landing.png" alt="Перший екран Kinedu"></a><figcaption>Kinedu: план «на сьогодні»</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 2. Бенчмарк -->
+  <section id="benchmark">
+    <h2>Бенчмарк: «Практика — чи видно одразу»</h2>
+    <p class="muted">Крок 05. Подробиці: <a href="https://github.com/MaryKostelna/uni/blob/main/research/notes/05-benchmark.md">05-benchmark.md</a>.</p>
+    <p>Мама не бачить жодної справжньої вправи, доки не залишить email і не заплатить. Замість вправи їй показують відсотки й обіцянку «персонального плану». Це найслабший вимір ринку.</p>
+
+    <h3>Оцінка за вісьмома критеріями, шкала 1–5</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Продукт</th>
+        <th title="Час до першої практики">К1 Час</th>
+        <th title="Без реєстрації та email">К2 Без реєстрації</th>
+        <th title="Конкретність інструкції">К3 Конкретність</th>
+        <th title="Наочність">К4 Наочність</th>
+        <th title="Відповідність віку й ситуації">К5 Під вік</th>
+        <th title="Видимий фініш">К6 Фініш</th>
+        <th title="Міст до наступного кроку">К7 Міст</th>
+        <th title="Безпека й чесність">К8 Чесність</th>
+        <th>Σ / 40</th></tr></thead>
+      <tbody>
+        <tr><th>Kinedu</th><td class="n s3">3</td><td class="n s3">3</td><td class="n s4">4</td><td class="n s4">4</td><td class="n s5">5</td><td class="n s5">5</td><td class="n s5">5</td><td class="n s4">4</td><td class="n sum">33</td></tr>
+        <tr><th>GoNoodle</th><td class="n s4">4</td><td class="n s4">4</td><td class="n s4">4</td><td class="n s5">5</td><td class="n s3">3</td><td class="n s4">4</td><td class="n s4">4</td><td class="n s3">3</td><td class="n sum">31</td></tr>
+        <tr><th>Headspace</th><td class="n s3">3</td><td class="n s5">5</td><td class="n s4">4</td><td class="n s4">4</td><td class="n s2">2</td><td class="n s3">3</td><td class="n s4">4</td><td class="n s5">5</td><td class="n sum">30</td></tr>
+        <tr><th>Calm Breathe</th><td class="n s5">5</td><td class="n s5">5</td><td class="n s3">3</td><td class="n s5">5</td><td class="n s1">1</td><td class="n s2">2</td><td class="n s1">1</td><td class="n s4">4</td><td class="n sum">26</td></tr>
+        <tr><th>Good Inside</th><td class="n s2">2</td><td class="n s2">2</td><td class="n s3">3</td><td class="n s3">3</td><td class="n s4">4</td><td class="n s2">2</td><td class="n s4">4</td><td class="n s4">4</td><td class="n sum">24</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Наші ХАРД-конкуренти за цими критеріями отримали б орієнтовно 12–15 балів. Окремо їх не оцінювали.</p>
+
+    <div class="shots">
+      <figure><a href="screens/05-calm-breathe-01.png"><img loading="lazy" src="screens/05-calm-breathe-01.png" alt="Calm Breathe: вдих"></a><figcaption>Calm Breathe: сторінка одразу є вправою</figcaption></figure>
+      <figure><a href="screens/05-calm-breathe-02-exhale.png"><img loading="lazy" src="screens/05-calm-breathe-02-exhale.png" alt="Calm Breathe: видих"></a><figcaption>Calm Breathe: видих</figcaption></figure>
+      <figure><a href="screens/05-headspace-01-breathing.png"><img loading="lazy" src="screens/05-headspace-01-breathing.png" alt="Headspace: стаття з практикою"></a><figcaption>Headspace: хвилинна практика в статті</figcaption></figure>
+      <figure><a href="screens/05-headspace-02-kids.png"><img loading="lazy" src="screens/05-headspace-02-kids.png" alt="Headspace: медитація для дітей"></a><figcaption>Headspace: «Helping Kids Focus», 6 хв</figcaption></figure>
+      <figure><a href="screens/05-gonoodle-01-landing.png"><img loading="lazy" src="screens/05-gonoodle-01-landing.png" alt="GoNoodle: головна"></a><figcaption>GoNoodle: «Play now!»</figcaption></figure>
+      <figure><a href="screens/05-gonoodle-02-calm-video.png"><img loading="lazy" src="screens/05-gonoodle-02-calm-video.png" alt="GoNoodle: відео-вправа"></a><figcaption>GoNoodle: вправа на 3 хв з тегами</figcaption></figure>
+      <figure><a href="screens/04-kinedu-03-assessment.png"><img loading="lazy" src="screens/04-kinedu-03-assessment.png" alt="Kinedu: безкоштовна оцінка"></a><figcaption>Kinedu: безкоштовна оцінка</figcaption></figure>
+      <figure><a href="screens/05-goodinside-01-landing.png"><img loading="lazy" src="screens/05-goodinside-01-landing.png" alt="Good Inside: перший екран"></a><figcaption>Good Inside: метод з 5 кроків</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 3. Патерни -->
+  <section id="patterns">
+    <h2>UX-патерни</h2>
+    <p class="muted">Крок 06. Подробиці: <a href="https://github.com/MaryKostelna/uni/blob/main/research/notes/06-patterns.md">06-patterns.md</a>.</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Патерн</th><th>Що запускає вправу</th><th>Де застосовується</th><th>Коли ламається</th><th>Для Uni</th></tr></thead>
+      <tbody>
+        <tr><th>1. Щоденна програма</th><td>Календар</td><td>Kinedu, Duolingo, 28-денні челенджі</td><td>Провина через пропуски; «вправи» є теорією</td><td class="yes">Основа</td></tr>
+        <tr><th>2. Аптечка за ситуацією</th><td>Гострий біль, що є саме зараз</td><td>Good Inside, SOS у Calm</td><td>Звички немає, retention низький</td><td>Вхід «важкий день»</td></tr>
+        <tr><th>3. Вбудовування в рутину</th><td>Момент дня сім'ї</td><td>Tiimo, Rotina Divertida, Joon</td><td>Довге налаштування; COPPA</td><td class="part">Друге, за умови</td></tr>
+        <tr><th>4. Розмовний коуч</th><td>Діалог</td><td>Understanding Zoe, Eva</td><td>Порожнє поле; ризики §9</td><td class="no">Не основа</td></tr>
+        <tr><th>5. Офлайн-набір</th><td>Папір поза екраном</td><td>Big Life Journal, Hotmart</td><td>Немає метрик і повернень</td><td>Доповнення</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="verdict yes">Найкраще</span>
+        <h4>Щоденна програма з вправами</h4>
+        <ul>
+          <li>Це вже обіцянка воронки: план на 28 днів, 5–15 хв на день.</li>
+          <li>Про це просила респондентка R1, і по проходженню плану рахується retention.</li>
+          <li>Каркас навчального плану вже є: треба замінити чаптери на вправи.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="verdict part">Друге, за умови</span>
+        <h4>Вбудовування в рутину</h4>
+        <p>Запускаємо, коли програма вже тримає D3 (поріг — TBD від аналітика). Це другий тиждень програми: «зберімо дошку ранку».</p>
+      </div>
+      <div class="card">
+        <span class="verdict no">Не основа</span>
+        <h4>Розмовний коуч</h4>
+        <p>Аудиторія хоче «скажи, що робити», Eva вже мало використовується, а ризики compliance найвищі. Eva стає шаром: спостереження → патерн → вправа.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Висновки -->
+  <section id="conclusions">
+    <h2>Висновки</h2>
+    <p class="muted">Повний текст: <a href="https://github.com/MaryKostelna/uni/blob/main/research/research.md">research.md</a>.</p>
+    <ol class="findings">
+      <li><strong>Головний розрив ринку збігається з нашим.</strong> Ніхто з ХАРД-конкурентів не показує вправу до оплати. Респондентка R1 пішла саме через це, а D1 → D3 падає з 44% до 11%.</li>
+      <li><strong>Перша вправа — до email і на першому екрані застосунку.</strong> 60-секундна дихальна практика з тривалістю і фінішем.</li>
+      <li><strong>Чесний результат квізу замість «91% alta reatividade»:</strong> одна вправа на сьогодні під вік і тригер дитини.</li>
+      <li><strong>Єдина картка вправи:</strong> тривалість · вік · навичка · що підготувати · кроки · «зроблено» · «що помітити» · примітка про безпеку.</li>
+      <li><strong>Основа продукту — щоденна програма на 28 днів з вправ.</strong> Рутина йде другим кроком, Eva — шаром у програмі.</li>
+      <li><strong>PT-BR і 2E — вікно.</strong> Конкуренти рекламуються португальською, але продукт у них англійською. Нішу 2E не займає ніхто.</li>
+      <li><strong>Прозорість підписки може стати перевагою.</strong> Списання й скасування — головний негатив у відгуках трьох із п'яти продуктів.</li>
+      <li><strong>Чого не робимо:</strong> дитячий екранний цикл з балами, заявки без джерела, медичну рамку в квізі.</li>
+    </ol>
+    <p class="note">Персональні дані: теки скрінів власного акаунта (<code>research/screens/own/</code>) немає. На скрінах воронок поле email порожнє, жодних даних не вводили.</p>
+  </section>
+
+  <footer>Джерела по кожному твердженню — у <a href="https://github.com/MaryKostelna/uni/tree/main/research/notes">research/notes/</a>. Скріни знято 2026-12-04, в'юпорт 390×844.</footer>
+</main>
+<script src="../_nav/tree.js"></script>
+<script src="../_nav/nav.js"></script>
+</body>
+</html>
