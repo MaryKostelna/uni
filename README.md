@@ -18,5 +18,6 @@
 | Стартова сторінка | [`index.html`](index.html) · [на сайті](https://marykostelna.github.io/uni/) |
 | Повний бриф, правила термінології, compliance, навігатор, імена | [`CLAUDE.md`](CLAUDE.md) |
 | Навігатор: дерево сторінок | [`_nav/tree.js`](_nav/tree.js) (меню будують [`_nav/nav.js`](_nav/nav.js) і [`_nav/nav.css`](_nav/nav.css)) |
-| Дослідження | [`research/`](research/) (поки порожня) |
+| Дослідження | [`research/`](research/) |
+| 03 · Конкуренти для аналізу (ХАРД / СОФТ / АСПІРАЦІЙНІ) | [`research/notes/03-competitors.md`](research/notes/03-competitors.md) |
 | Скріни для дослідження | [`research/screens/`](research/screens/) (поки порожня) |
